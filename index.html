@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Erwin · Cafeteria — Torra, calma e bom gosto desde 2022</title>
+<meta name="description" content="Erwin é uma cafeteria que une grãos de origem, doçaria artesanal e um espaço pensado para desacelerar. Fundada em 2022." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hind+Madurai:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   ERWIN · Cafeteria — Editorial Warmth
+   Lora (display) · Montserrat (labels/ui) · Hind Madurai (body)
+   ============================================================ */
+
+:root{
+  /* Palette — "Torra & Creme" */
+  --espresso:   #221610;
+  --coffee:     #3a291e;
+  --bark:       #5a4030;
+  --clay:       #c4603a;   /* terracotta accent */
+  --amber:      #c79a4b;   /* warm gold */
+  --cream:      #f5ecdd;
+  --oat:        #ebddc7;
+  --sage:       #8a9a7b;   /* organic touch, used sparingly */
+  --ink:        #2c2018;
+  --muted:      #6e5d4f;
+
+  --maxw: 1240px;
+  --ease: cubic-bezier(.22,1,.36,1);
+  --r: 18px;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Hind Madurai',sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Grain overlay */
+body::after{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none; z-index:9999;
+  opacity:.045; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection{ background:var(--clay); color:var(--cream); }
+
+/* React-Icons-style inline SVGs */
+.ic{ display:inline-block; width:1em; height:1em; vertical-align:middle; flex:none; }
+.icon-sprite{ position:absolute; width:0; height:0; overflow:hidden; }
+
+h1,h2,h3,h4{ font-family:'Lora',serif; font-weight:500; line-height:1.08; letter-spacing:-.01em; color:var(--espresso); }
+.eyebrow{
+  font-family:'Montserrat',sans-serif;
+  font-weight:600; font-size:.72rem;
+  letter-spacing:.32em; text-transform:uppercase;
+  color:var(--clay);
+  display:inline-flex; align-items:center; gap:.7rem;
+}
+.eyebrow::before{ content:""; width:34px; height:1px; background:var(--clay); opacity:.6; }
+
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+section{ position:relative; }
+
+/* ---- Buttons ---- */
+.btn{
+  font-family:'Montserrat',sans-serif;
+  font-weight:600; font-size:.82rem; letter-spacing:.05em;
+  display:inline-flex; align-items:center; gap:.6rem;
+  padding:1rem 1.9rem; border-radius:100px;
+  cursor:pointer; border:1px solid transparent;
+  text-decoration:none; transition:all .4s var(--ease);
+  position:relative; overflow:hidden;
+}
+.btn .arr{ transition:transform .4s var(--ease); }
+.btn:hover .arr{ transform:translateX(4px); }
+.btn-solid{ background:var(--clay); color:var(--cream); }
+.btn-solid:hover{ background:var(--espresso); }
+.btn-ghost{ background:transparent; color:var(--espresso); border-color:rgba(44,32,24,.25); }
+.btn-ghost:hover{ border-color:var(--espresso); background:var(--espresso); color:var(--cream); }
+.btn-cream{ background:var(--cream); color:var(--espresso); }
+.btn-cream:hover{ background:var(--amber); }
+
+/* ============================================================ NAV */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:1.4rem 0; transition:all .5s var(--ease);
+}
+nav.scrolled{
+  background:rgba(245,236,221,.82);
+  backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 rgba(44,32,24,.08);
+  padding:.85rem 0;
+}
+.nav-inner{ display:flex; align-items:center; justify-content:space-between; }
+.brand{
+  font-family:'Lora',serif; font-weight:600; font-size:1.65rem;
+  color:var(--espresso); letter-spacing:.02em; text-decoration:none;
+  display:flex; align-items:center; gap:.55rem;
+}
+.brand .bean{
+  width:11px; height:18px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:var(--clay); display:inline-block; transform:rotate(-18deg);
+  position:relative;
+}
+.brand .bean::after{ content:""; position:absolute; inset:0; border-left:1.5px solid var(--cream); border-radius:inherit; transform:rotate(0); left:5px; }
+.nav-links{ display:flex; gap:2.3rem; align-items:center; }
+.nav-links a{
+  font-family:'Montserrat',sans-serif; font-weight:500; font-size:.84rem;
+  letter-spacing:.04em; color:var(--ink); text-decoration:none;
+  position:relative; transition:color .3s;
+}
+.nav-links a:not(.btn)::after{
+  content:""; position:absolute; left:0; bottom:-5px; width:0; height:1.5px;
+  background:var(--clay); transition:width .35s var(--ease);
+}
+.nav-links a:not(.btn):hover{ color:var(--clay); }
+.nav-links a:not(.btn):hover::after{ width:100%; }
+.menu-toggle{ display:none; background:none; border:none; cursor:pointer; flex-direction:column; gap:5px; }
+.menu-toggle span{ width:26px; height:2px; background:var(--espresso); transition:.3s; }
+
+/* ============================================================ HERO */
+.hero{
+  min-height:100vh; display:flex; align-items:center;
+  padding-top:120px; padding-bottom:60px;
+  background:
+    radial-gradient(60% 50% at 85% 15%, rgba(199,154,75,.22), transparent 70%),
+    radial-gradient(50% 45% at 8% 90%, rgba(196,96,58,.16), transparent 70%),
+    var(--cream);
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; width:100%;
+}
+.hero-since{
+  font-family:'Montserrat',sans-serif; font-weight:600; font-size:.72rem;
+  letter-spacing:.34em; text-transform:uppercase; color:var(--muted);
+  display:flex; align-items:center; gap:.8rem; margin-bottom:1.8rem;
+}
+.hero-since b{ color:var(--clay); }
+.hero h1{
+  font-size:clamp(3.1rem,7vw,5.8rem); line-height:.98; margin-bottom:1.6rem;
+}
+.hero h1 em{ font-style:italic; color:var(--clay); }
+.hero h1 .ln{ display:block; overflow:hidden; }
+.hero h1 .ln span{ display:block; }
+.hero-lead{
+  font-size:1.18rem; color:var(--muted); max-width:30ch; margin-bottom:2.4rem;
+  font-weight:300;
+}
+.hero-cta{ display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+.hero-meta{ display:flex; gap:2.2rem; margin-top:3.2rem; }
+.hero-meta div{ }
+.hero-meta .n{ font-family:'Lora',serif; font-size:1.9rem; color:var(--espresso); line-height:1; }
+.hero-meta .l{ font-family:'Montserrat',sans-serif; font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:.4rem; }
+
+/* Hero visual — latte photo with depth + spinning seal */
+.hero-visual{ position:relative; height:560px; perspective:1300px; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+.hv-frame{
+  position:absolute; inset:34px -16px -16px 54px;
+  border:1.5px solid var(--clay); border-radius:26px; opacity:.45;
+}
+.hv-frame::before{
+  content:""; position:absolute; inset:14px; border:1px solid var(--amber);
+  border-radius:18px; opacity:.4;
+}
+.hv-photo{
+  position:absolute; inset:0 26px 36px 0; border-radius:24px; overflow:hidden;
+  box-shadow:0 44px 84px -30px rgba(34,22,16,.65), 0 14px 34px -12px rgba(34,22,16,.35);
+  transform-style:preserve-3d; transition:transform .25s var(--ease);
+  will-change:transform;
+}
+.hv-photo img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transform:scale(1.08); transition:transform .8s var(--ease);
+}
+.hero-visual:hover .hv-photo img{ transform:scale(1.14); }
+.hv-photo::after{ /* depth vignette */
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(34,22,16,0) 45%, rgba(34,22,16,.55)),
+    radial-gradient(120% 90% at 50% 0%, rgba(34,22,16,0) 55%, rgba(34,22,16,.35));
+}
+.hv-shine{
+  position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:radial-gradient(38% 30% at var(--mx,32%) var(--my,22%), rgba(245,236,221,.45), transparent 62%);
+  mix-blend-mode:soft-light; opacity:.9;
+}
+.hv-chip{
+  position:absolute; left:18px; bottom:18px; z-index:4;
+  background:rgba(245,236,221,.92); backdrop-filter:blur(6px);
+  padding:11px 18px; display:flex; align-items:center; gap:11px; border-radius:100px;
+  box-shadow:0 12px 26px -10px rgba(34,22,16,.5);
+  font-family:'Montserrat',sans-serif; font-weight:600; font-size:.74rem;
+  letter-spacing:.04em; color:var(--espresso); transform:translateZ(40px);
+}
+.hv-chip .dot{ width:9px; height:9px; border-radius:50%; background:var(--sage); box-shadow:0 0 0 4px rgba(138,154,123,.25); }
+
+/* Spinning seal — rotating text ring + spinning coffee coin */
+.hv-seal{
+  position:absolute; left:-30px; bottom:8px; z-index:6;
+  width:134px; height:134px; border-radius:50%;
+  background:var(--cream); display:grid; place-items:center;
+  box-shadow:0 20px 44px -14px rgba(34,22,16,.55);
+  transform:translateZ(60px);
+}
+.hv-seal .ring{
+  position:absolute; inset:0; width:100%; height:100%;
+  animation:spin 24s linear infinite;
+}
+.hv-seal .ring text{
+  font-family:'Montserrat',sans-serif; font-weight:600; font-size:8.4px;
+  letter-spacing:1.6px; fill:var(--espresso); text-transform:uppercase;
+}
+.hv-seal .coin{
+  width:82px; height:82px; border-radius:50%; overflow:hidden;
+  border:2px solid var(--oat); box-shadow:inset 0 0 0 3px var(--cream);
+}
+.hv-seal .coin img{
+  width:100%; height:100%; object-fit:cover;
+  animation:spin 34s linear infinite reverse;
+}
+
+/* ============================================================ MARQUEE */
+.marquee{
+  background:var(--espresso); color:var(--cream);
+  padding:1.15rem 0; overflow:hidden; white-space:nowrap;
+}
+.marquee-track{ display:inline-flex; gap:3rem; animation:slide 28s linear infinite; }
+.marquee:hover .marquee-track{ animation-play-state:paused; }
+.marquee span{ font-family:'Lora',serif; font-style:italic; font-size:1.25rem; display:inline-flex; align-items:center; gap:3rem; opacity:.9; }
+.marquee span::after{ content:"✺"; color:var(--amber); font-style:normal; }
+@keyframes slide{ to{ transform:translateX(-50%); } }
+
+/* ============================================================ SHARED SECTION */
+.sec{ padding:120px 0; }
+.sec-head{ max-width:640px; margin-bottom:64px; }
+.sec-head h2{ font-size:clamp(2.2rem,4.4vw,3.4rem); margin:1.2rem 0 1.1rem; }
+.sec-head p{ color:var(--muted); font-size:1.1rem; font-weight:300; }
+.num-index{
+  font-family:'Montserrat',sans-serif; font-weight:600; font-size:.72rem;
+  letter-spacing:.2em; color:var(--bark); opacity:.6;
+}
+
+/* ============================================================ ABOUT */
+.about{ background:linear-gradient(180deg,var(--cream),var(--oat) 140%); }
+.about-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:72px; align-items:center; }
+.about-img{
+  position:relative; height:560px; border-radius:var(--r); overflow:hidden;
+  background:linear-gradient(150deg,#4a3526,#241710);
+  box-shadow:0 40px 70px -30px rgba(34,22,16,.55);
+}
+.about-img img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  transform:scale(1.04); transition:transform 1s var(--ease);
+}
+.about-img:hover img{ transform:scale(1.09); }
+.about-img::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(34,22,16,.05) 30%, rgba(34,22,16,.72));
+}
+.about-img .glow{ position:absolute; inset:0; z-index:1; background:radial-gradient(50% 40% at 70% 15%, rgba(199,154,75,.28), transparent 60%); }
+.about-img .beans, .about-img .quote{ z-index:2; }
+.about-img .quote{
+  position:absolute; inset:auto 36px 36px; color:var(--cream);
+}
+.about-img .quote p{ font-family:'Lora',serif; font-style:italic; font-size:1.5rem; line-height:1.4; }
+.about-img .beans{ position:absolute; top:36px; left:36px; display:flex; gap:8px; }
+.about-img .beans i{ width:14px; height:22px; border-radius:50%/60% 60% 40% 40%; background:var(--clay); transform:rotate(-20deg); opacity:.9; }
+.about-img .beans i:nth-child(2){ background:var(--amber); }
+.about-img .beans i:nth-child(3){ background:var(--sage); }
+.about-text h2{ font-size:clamp(2rem,4vw,3rem); margin:1.2rem 0 1.4rem; }
+.about-text p{ color:var(--muted); margin-bottom:1.3rem; font-size:1.06rem; }
+.about-text p strong{ color:var(--ink); font-weight:600; }
+.about-sign{ font-family:'Lora',serif; font-style:italic; font-size:1.3rem; color:var(--clay); margin-top:.5rem; }
+
+/* ============================================================ DIFERENCIAIS */
+.diff-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.diff-card{
+  background:var(--cream); border:1px solid rgba(90,64,48,.12);
+  border-radius:var(--r); padding:38px 32px; transition:all .45s var(--ease);
+  position:relative; overflow:hidden;
+}
+.diff-card::before{
+  content:""; position:absolute; left:0; top:0; height:3px; width:0;
+  background:var(--clay); transition:width .5s var(--ease);
+}
+.diff-card:hover{ transform:translateY(-8px); box-shadow:0 30px 50px -26px rgba(34,22,16,.4); border-color:transparent; }
+.diff-card:hover::before{ width:100%; }
+.diff-ico{
+  width:58px; height:58px; border-radius:15px; display:grid; place-items:center;
+  background:var(--oat); margin-bottom:24px; transition:.45s var(--ease); color:var(--bark);
+}
+.diff-ico .ic{ width:28px; height:28px; }
+.diff-card:hover .diff-ico{ background:var(--clay); transform:rotate(-6deg); color:var(--cream); }
+.diff-card h3{ font-size:1.35rem; margin-bottom:.7rem; }
+.diff-card p{ color:var(--muted); font-size:.98rem; }
+
+/* ============================================================ EXPERIÊNCIA */
+.exp{ background:var(--espresso); color:var(--cream); overflow:hidden; }
+.exp .eyebrow{ color:var(--amber); }
+.exp .eyebrow::before{ background:var(--amber); }
+.exp h2{ color:var(--cream); }
+.exp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+.exp-steps{ display:flex; flex-direction:column; gap:8px; }
+.exp-step{
+  display:flex; gap:24px; padding:26px; border-radius:14px;
+  transition:.4s var(--ease); cursor:default; border:1px solid transparent;
+}
+.exp-step:hover{ background:rgba(245,236,221,.05); border-color:rgba(199,154,75,.25); }
+.exp-step .s-num{
+  font-family:'Lora',serif; font-size:2rem; color:var(--amber); line-height:1; min-width:50px;
+}
+.exp-step h3{ color:var(--cream); font-size:1.3rem; margin-bottom:.4rem; }
+.exp-step p{ color:rgba(245,236,221,.6); font-size:.98rem; }
+.exp-visual{
+  height:560px; border-radius:var(--r); position:relative; overflow:hidden;
+  background:linear-gradient(150deg,#3a291e,#1a110b);
+  display:flex; align-items:center; justify-content:center;
+}
+.exp-visual .ring{ position:absolute; border:1px solid rgba(199,154,75,.22); border-radius:50%; }
+.exp-visual .ring.r1{ width:420px; height:420px; }
+.exp-visual .ring.r2{ width:300px; height:300px; }
+.exp-visual .ring.r3{ width:180px; height:180px; }
+.exp-visual .pulse{ position:absolute; width:420px; height:420px; border-radius:50%; border:1px solid rgba(199,154,75,.3); animation:pulse 4s ease-out infinite; }
+@keyframes pulse{ 0%{ transform:scale(.4); opacity:.8; } 100%{ transform:scale(1.1); opacity:0; } }
+.exp-visual .core{
+  text-align:center; z-index:2; color:var(--cream);
+}
+.exp-visual .core b{ font-family:'Lora',serif; font-size:3.4rem; display:block; color:var(--amber); }
+.exp-visual .core span{ font-family:'Montserrat',sans-serif; font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; }
+
+/* ============================================================ PRODUTOS / MENU */
+.menu-tabs{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:48px; }
+.menu-tab{
+  font-family:'Montserrat',sans-serif; font-weight:600; font-size:.82rem; letter-spacing:.03em;
+  padding:.7rem 1.4rem; border-radius:100px; cursor:pointer;
+  background:transparent; border:1px solid rgba(90,64,48,.2); color:var(--muted);
+  transition:.35s var(--ease);
+}
+.menu-tab.active{ background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
+.menu-tab:hover:not(.active){ border-color:var(--clay); color:var(--clay); }
+
+.menu-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px 56px; }
+.menu-item{
+  display:flex; align-items:flex-start; gap:20px; padding:22px 0;
+  border-bottom:1px solid rgba(90,64,48,.14); transition:.35s var(--ease);
+}
+.menu-item:hover{ padding-left:10px; }
+.menu-thumb{
+  width:64px; height:64px; border-radius:12px; flex-shrink:0;
+  display:grid; place-items:center;
+  background:var(--oat); transition:.4s var(--ease); color:var(--bark);
+}
+.menu-thumb .ic{ width:30px; height:30px; }
+.menu-item:hover .menu-thumb{ background:var(--clay); transform:rotate(-5deg) scale(1.05); color:var(--cream); }
+.menu-info{ flex:1; }
+.menu-info .top{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; }
+.menu-info h4{ font-size:1.18rem; }
+.menu-info .price{ font-family:'Montserrat',sans-serif; font-weight:600; color:var(--clay); font-size:1rem; white-space:nowrap; }
+.menu-info p{ color:var(--muted); font-size:.92rem; margin-top:.3rem; }
+.menu-panel{ display:none; }
+.menu-panel.active{ display:block; animation:fadeUp .5s var(--ease); }
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+
+/* ============================================================ INOVAÇÃO */
+.inov{ background:linear-gradient(180deg,var(--oat),var(--cream)); }
+.inov-grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:22px; }
+.inov-card{
+  background:var(--cream); border-radius:var(--r); padding:36px;
+  border:1px solid rgba(90,64,48,.12); transition:.45s var(--ease);
+  position:relative; overflow:hidden;
+}
+.inov-card:hover{ transform:translateY(-6px); box-shadow:0 30px 54px -28px rgba(34,22,16,.4); }
+.inov-card .k{
+  font-family:'Montserrat',sans-serif; font-weight:700; font-size:.7rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--clay); margin-bottom:18px; display:block;
+}
+.inov-card h3{ font-size:1.5rem; margin-bottom:.8rem; }
+.inov-card p{ color:var(--muted); font-size:.98rem; }
+.inov-card.big{ grid-column:span 7; background:var(--espresso); color:var(--cream); }
+.inov-card.big h3{ color:var(--cream); font-size:2rem; }
+.inov-card.big p{ color:rgba(245,236,221,.65); font-size:1.05rem; max-width:42ch; }
+.inov-card.big .k{ color:var(--amber); }
+.inov-card.sm{ grid-column:span 5; }
+.inov-card.third{ grid-column:span 4; }
+.inov-card .em{
+  display:inline-grid; place-items:center; width:54px; height:54px; border-radius:14px;
+  background:var(--oat); color:var(--clay); margin-bottom:20px; transition:.45s var(--ease);
+}
+.inov-card .em .ic{ width:27px; height:27px; }
+.inov-card:hover .em{ background:var(--clay); color:var(--cream); transform:rotate(-6deg); }
+.inov-card.big .em{ background:rgba(199,154,75,.18); color:var(--amber); }
+.inov-card.big:hover .em{ background:var(--amber); color:var(--espresso); }
+
+/* ============================================================ DEPOIMENTOS */
+.testi{ background:var(--coffee); color:var(--cream); overflow:hidden; }
+.testi .eyebrow{ color:var(--amber); } .testi .eyebrow::before{ background:var(--amber); }
+.testi h2{ color:var(--cream); }
+.testi-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px; }
+.testi-card{
+  background:rgba(245,236,221,.04); border:1px solid rgba(245,236,221,.1);
+  border-radius:var(--r); padding:34px; transition:.45s var(--ease);
+}
+.testi-card:hover{ background:rgba(245,236,221,.07); transform:translateY(-6px); border-color:rgba(199,154,75,.35); }
+.testi-card .stars{ color:var(--amber); letter-spacing:.15em; margin-bottom:18px; font-size:.95rem; }
+.testi-card p{ font-family:'Lora',serif; font-style:italic; font-size:1.12rem; line-height:1.5; color:var(--cream); margin-bottom:24px; }
+.testi-who{ display:flex; align-items:center; gap:14px; }
+.testi-who .av{ width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-family:'Lora',serif; font-weight:600; color:var(--espresso); background:var(--amber); }
+.testi-who b{ display:block; font-family:'Montserrat',sans-serif; font-weight:600; font-size:.9rem; }
+.testi-who span{ font-size:.82rem; color:rgba(245,236,221,.55); }
+.testi-stats{ display:flex; justify-content:center; gap:64px; margin-top:64px; flex-wrap:wrap; }
+.testi-stats div{ text-align:center; }
+.testi-stats .n{ font-family:'Lora',serif; font-size:2.8rem; color:var(--amber); line-height:1; }
+.testi-stats .l{ font-family:'Montserrat',sans-serif; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:rgba(245,236,221,.6); margin-top:.6rem; }
+
+/* ============================================================ CTA */
+.cta{ padding:130px 0; background:
+  radial-gradient(50% 60% at 50% 0%, rgba(199,154,75,.25), transparent 70%), var(--cream); }
+.cta-box{
+  background:var(--espresso); border-radius:32px; padding:80px 56px; text-align:center;
+  position:relative; overflow:hidden;
+  box-shadow:0 50px 90px -40px rgba(34,22,16,.6);
+}
+.cta-box::before{ content:""; position:absolute; inset:0; background:radial-gradient(40% 60% at 50% 120%, rgba(196,96,58,.35), transparent 70%); }
+.cta-box .eyebrow{ color:var(--amber); justify-content:center; } .cta-box .eyebrow::before{ background:var(--amber); }
+.cta-box h2{ color:var(--cream); font-size:clamp(2.2rem,5vw,3.8rem); margin:1.2rem auto; max-width:18ch; position:relative; }
+.cta-box h2 em{ font-style:italic; color:var(--amber); }
+.cta-box p{ color:rgba(245,236,221,.7); max-width:46ch; margin:0 auto 2.6rem; font-size:1.1rem; position:relative; }
+.cta-actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; }
+.cta-info{ display:flex; justify-content:center; gap:48px; margin-top:48px; flex-wrap:wrap; position:relative; }
+.cta-info div{ color:rgba(245,236,221,.8); font-family:'Montserrat',sans-serif; font-size:.86rem; letter-spacing:.04em; }
+.cta-info b{ color:var(--amber); display:block; font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; margin-bottom:.4rem; }
+
+/* ============================================================ FOOTER */
+footer{ background:var(--espresso); color:var(--cream); padding:80px 0 36px; }
+.foot-grid{ display:grid; grid-template-columns:1.6fr 1fr 1fr 1.2fr; gap:48px; padding-bottom:56px; border-bottom:1px solid rgba(245,236,221,.12); }
+.foot-brand .brand{ color:var(--cream); margin-bottom:1.2rem; }
+.foot-brand p{ color:rgba(245,236,221,.55); max-width:34ch; font-size:.95rem; }
+.foot-social{ display:flex; gap:12px; margin-top:24px; }
+.foot-social a{
+  width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+  border:1px solid rgba(245,236,221,.2); color:var(--cream); text-decoration:none;
+  font-family:'Montserrat',sans-serif; font-size:.78rem; font-weight:600; transition:.35s var(--ease);
+}
+.foot-social a:hover{ background:var(--clay); border-color:var(--clay); transform:translateY(-3px); }
+.foot-col h5{ font-family:'Montserrat',sans-serif; font-weight:600; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--amber); margin-bottom:1.3rem; }
+.foot-col a, .foot-col p{ display:block; color:rgba(245,236,221,.6); text-decoration:none; font-size:.95rem; margin-bottom:.7rem; transition:color .3s; }
+.foot-col a:hover{ color:var(--cream); }
+.foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:28px; flex-wrap:wrap; gap:12px; }
+.foot-bottom p{ font-family:'Montserrat',sans-serif; font-size:.78rem; color:rgba(245,236,221,.45); letter-spacing:.03em; }
+
+/* ============================================================ REVEAL */
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in{ opacity:1; transform:none; }
+.reveal.d1{ transition-delay:.08s; } .reveal.d2{ transition-delay:.16s; }
+.reveal.d3{ transition-delay:.24s; } .reveal.d4{ transition-delay:.32s; }
+
+/* ============================================================ RESPONSIVE */
+@media(max-width:1024px){
+  .hero-grid, .about-grid, .exp-grid{ grid-template-columns:1fr; gap:48px; }
+  .hero-visual{ height:440px; max-width:480px; }
+  .diff-grid, .testi-row{ grid-template-columns:repeat(2,1fr); }
+  .inov-card.big, .inov-card.sm, .inov-card.third{ grid-column:span 12; }
+  .about-img{ height:440px; }
+}
+@media(max-width:760px){
+  .nav-links{
+    position:fixed; inset:0 0 0 auto; width:78%; max-width:340px;
+    background:var(--espresso); flex-direction:column; justify-content:center;
+    padding:40px; gap:1.6rem; transform:translateX(100%); transition:transform .5s var(--ease);
+  }
+  .nav-links.open{ transform:none; }
+  .nav-links a{ color:var(--cream); font-size:1.1rem; }
+  .menu-toggle{ display:flex; z-index:120; }
+  .sec{ padding:84px 0; }
+  .diff-grid, .menu-grid, .testi-row{ grid-template-columns:1fr; }
+  .menu-grid{ gap:0; }
+  .hero-meta{ gap:1.6rem; }
+  .hero-meta .n{ font-size:1.5rem; }
+  .cta-box{ padding:54px 28px; }
+  .cta-box h2{ font-size:2.2rem; }
+  .foot-grid{ grid-template-columns:1fr 1fr; gap:36px; }
+  .testi-stats{ gap:36px; }
+}
+@media(max-width:440px){
+  .foot-grid{ grid-template-columns:1fr; }
+  .hero-cta{ flex-direction:column; align-items:stretch; }
+  .hero-cta .btn{ justify-content:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== ICON SPRITE (react-icons style: Feather / Game-icons) ===================== -->
+<svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="_s"></g>
+  </defs>
+  <!-- bean (grãos de origem) -->
+  <symbol id="ic-bean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="12" cy="12" rx="6.2" ry="8.4" transform="rotate(32 12 12)"/>
+    <path d="M8.6 6.6c2.4 2.6 4.4 7.4 6.2 10.8"/>
+  </symbol>
+  <!-- award (baristas autorais) -->
+  <symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="9" r="5"/>
+    <path d="M8.8 13.2 7.5 21l4.5-2.6L16.5 21l-1.3-7.8"/>
+  </symbol>
+  <!-- croissant (doçaria) -->
+  <symbol id="ic-croissant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 17c2.2-6.2 14.8-6.2 17 0-3-2.2-5.3-2.4-8.5-2.4S6.5 14.8 3.5 17Z"/>
+    <path d="M8 15.4l1-3.4M12 15v-3.6M16 15.4l-1-3.4"/>
+  </symbol>
+  <!-- leaf (verde / matchá) -->
+  <symbol id="ic-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20c-1-9 4.5-15 16-15 .8 7-3 16-12 16-1.6 0-3-.4-4-1Z"/>
+    <path d="M4 20C8 14 12 11 18 9"/>
+  </symbol>
+  <!-- home (espaço que acolhe) -->
+  <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 11 12 4l8.5 7"/>
+    <path d="M5.5 9.8V19a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.8"/>
+    <path d="M10 20v-5h4v5"/>
+  </symbol>
+  <!-- sun (cardápio sazonal) -->
+  <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+  </symbol>
+
+  <!-- coffee cup w/ steam (espresso / cappuccino) -->
+  <symbol id="ic-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9h11v3.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 12.5V9Z"/>
+    <path d="M16 10.2h1.8a2.3 2.3 0 0 1 0 4.6H16"/>
+    <path d="M8 2.5c-.7 1 .7 2 0 3M11.4 2.5c-.7 1 .7 2 0 3"/>
+  </symbol>
+  <!-- espresso small cup + saucer -->
+  <symbol id="ic-espresso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.5 8h9v3a4 4 0 0 1-4 4h-1a4 4 0 0 1-4-4V8Z"/>
+    <path d="M15.5 9h1.6a1.9 1.9 0 0 1 0 3.8h-1.1"/>
+    <path d="M5 19h13"/>
+  </symbol>
+  <!-- drip / pour over (coado) -->
+  <symbol id="ic-drip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 6h14l-4.5 6.5h-5L5 6Z"/>
+    <path d="M12 12.5v3.5"/>
+    <path d="M12 21a1.8 1.8 0 0 0 0-3.4 1.8 1.8 0 0 0 0 3.4Z"/>
+  </symbol>
+  <!-- iced glass (cold brew) -->
+  <symbol id="ic-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 7h10l-1 12.2a1 1 0 0 1-1 .8H9a1 1 0 0 1-1-.8L7 7Z"/>
+    <path d="M14.5 3.5 13 8"/>
+    <path d="M8 11.5h8"/>
+  </symbol>
+  <!-- honey drop (honey latte) -->
+  <symbol id="ic-honey" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3c2.8 4.2 4.5 6.6 4.5 9a4.5 4.5 0 0 1-9 0c0-2.4 1.7-4.8 4.5-9Z"/>
+    <path d="M10.6 13.5a1.4 1.4 0 0 0 2.8 0"/>
+  </symbol>
+  <!-- flower (lavanda) -->
+  <symbol id="ic-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="2.3"/>
+    <path d="M12 3.2a3 3 0 0 1 0 6M12 20.8a3 3 0 0 1 0-6M3.2 12a3 3 0 0 1 6 0M20.8 12a3 3 0 0 1-6 0"/>
+  </symbol>
+  <!-- mug (mocha) -->
+  <symbol id="ic-mug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 7h9v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7Z"/>
+    <path d="M15 9h2.2a2 2 0 0 1 0 4H15"/>
+    <path d="M9 3.5c-.6.9.6 1.7 0 2.6M12 3.5c-.6.9.6 1.7 0 2.6"/>
+  </symbol>
+  <!-- cake slice (cheesecake) -->
+  <symbol id="ic-cake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20h16"/>
+    <path d="M6 20v-7l6-2.5 6 2.5v7"/>
+    <path d="M6 14.5c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 3 0"/>
+    <path d="M12 7v3.5"/><circle cx="12" cy="6" r=".6" fill="currentColor"/>
+  </symbol>
+  <!-- cookie -->
+  <symbol id="ic-cookie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3a4 4 0 0 0 4 4 4 4 0 0 0 1 5 8 8 0 1 1-9-9c1.3 0 2.6.3 3.7.9"/>
+    <circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="13.5" cy="13.5" r=".9" fill="currentColor"/>
+    <circle cx="9.5" cy="15" r=".9" fill="currentColor"/>
+  </symbol>
+  <!-- cupcake (bolo) -->
+  <symbol id="ic-cupcake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 11h12l-1.4 7.2a1 1 0 0 1-1 .8H8.4a1 1 0 0 1-1-.8L6 11Z"/>
+    <path d="M5.5 11a6.5 4 0 0 1 13 0Z"/>
+    <path d="M12 4.5c1.5 0 2.5 1 2.5 2.4"/>
+  </symbol>
+  <!-- sandwich -->
+  <symbol id="ic-sandwich" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9c2-4 16-4 18 0Z"/>
+    <path d="M3 9h18l-1 2H4L3 9Z"/>
+    <path d="M5 13l1.5 4.5a1 1 0 0 0 1 .7h9a1 1 0 0 0 1-.7L19 13"/>
+  </symbol>
+  <!-- bread / toast (avocado toast) -->
+  <symbol id="ic-bread" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 10.5a4.2 3.2 0 0 1 14 0V18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7.5Z"/>
+    <path d="M9 14.5c1-1 2-1 3 0s2 1 3 0"/>
+  </symbol>
+  <!-- cheese (croque) -->
+  <symbol id="ic-cheese" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 16 14 6.5c4 0 7 3 7 7V16Z"/>
+    <path d="M3 16h18"/>
+    <circle cx="9" cy="12.6" r="1" fill="currentColor"/><circle cx="14.5" cy="11.5" r="1" fill="currentColor"/>
+  </symbol>
+  <!-- bowl (tigela verde) -->
+  <symbol id="ic-bowl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 11h18a9 9 0 0 1-18 0Z"/>
+    <path d="M2 11h20"/>
+    <path d="M8.5 7.5c0-2 1-3 2.2-3M13.5 7.5c0-1.4.7-2.3 1.8-2.5"/>
+  </symbol>
+
+  <!-- phone (app) -->
+  <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="2.5" width="10" height="19" rx="2.4"/>
+    <path d="M11 18.5h2"/>
+  </symbol>
+  <!-- flask (coffee lab) -->
+  <symbol id="ic-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 3h6M10 3v6.2L5.3 17.8A2 2 0 0 0 7 21h10a2 2 0 0 0 1.7-3.2L14 9.2V3"/>
+    <path d="M7.4 15.5h9.2"/>
+  </symbol>
+  <!-- qr (origem / fazenda) -->
+  <symbol id="ic-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="3" width="7" height="7" rx="1"/>
+    <rect x="14" y="3" width="7" height="7" rx="1"/>
+    <rect x="3" y="14" width="7" height="7" rx="1"/>
+    <path d="M14 14h3M14 14v3M20 14v3M14 20h3M20 20v.01M17 17h.01"/>
+  </symbol>
+  <!-- moon (after hours) -->
+  <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12.6A8.5 8.5 0 1 1 11.4 3 6.6 6.6 0 0 0 21 12.6Z"/>
+  </symbol>
+  <!-- sparkle (clube assinatura) -->
+  <symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3l1.9 5.4L19 10l-5.1 1.6L12 17l-1.9-5.4L5 10l5.1-1.6L12 3Z"/>
+    <path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/>
+  </symbol>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span class="bean"></span>Erwin</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#menu">Cardápio</a>
+      <a href="#inovacao">Inovação</a>
+      <a href="#contato" class="btn btn-solid">Reservar mesa <span class="arr">→</span></a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-since reveal">Cafeteria Erwin · <b>Desde 2022</b></p>
+      <h1 class="reveal d1">
+        O café que <em>desacelera</em> o seu dia.
+      </h1>
+      <p class="hero-lead reveal d2">
+        Grãos de origem, doçaria feita à mão e um espaço pensado para você respirar.
+        Aqui, cada xícara é um pequeno ritual.
+      </p>
+      <div class="hero-cta reveal d3">
+        <a href="#menu" class="btn btn-solid">Ver cardápio <span class="arr">→</span></a>
+        <a href="#sobre" class="btn btn-ghost">Conheça a Erwin</a>
+      </div>
+      <div class="hero-meta reveal d4">
+        <div><div class="n" data-count="2022">2022</div><div class="l">Fundada em</div></div>
+        <div><div class="n"><span data-count="14">0</span>+</div><div class="l">Cafés autorais</div></div>
+        <div><div class="n"><span data-count="100">0</span>%</div><div class="l">Grãos rastreáveis</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal d2" id="heroVisual">
+      <div class="hv-frame"></div>
+      <div class="hv-photo" id="hvPhoto">
+        <img src="img/latte.jpg" alt="Café com latte art servido na cafeteria Erwin" />
+        <div class="hv-shine"></div>
+        <span class="hv-chip"><span class="dot"></span>Torra artesanal da semana</span>
+      </div>
+      <div class="hv-seal" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 134 134">
+          <defs>
+            <path id="sealPath" d="M67,67 m-49,0 a49,49 0 1,1 98,0 a49,49 0 1,1 -98,0"/>
+          </defs>
+          <text><textPath href="#sealPath" startOffset="0">ERWIN&#160;·&#160;CAFETERIA&#160;·&#160;SLOW&#160;COFFEE&#160;·&#160;EST.&#160;2022&#160;·&#160;</textPath></text>
+        </svg>
+        <span class="coin"><img src="img/latte.jpg" alt="" /></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Espresso de origem</span><span>Doçaria artesanal</span><span>Métodos coados</span>
+    <span>Brunch de fim de semana</span><span>Clube de assinatura</span><span>Latte art</span>
+    <span>Espresso de origem</span><span>Doçaria artesanal</span><span>Métodos coados</span>
+    <span>Brunch de fim de semana</span><span>Clube de assinatura</span><span>Latte art</span>
+  </div>
+</div>
+
+<!-- ===================== SOBRE ===================== -->
+<section class="sec about" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <img src="img/barista.jpg" alt="Barista da Erwin finalizando o latte art com cuidado" />
+      <div class="glow"></div>
+      <div class="beans"><i></i><i></i><i></i></div>
+      <div class="quote"><p>“Um lugar para<br>ficar — não só<br>para passar.”</p></div>
+    </div>
+    <div class="about-text">
+      <span class="eyebrow reveal">Nossa história</span>
+      <h2 class="reveal d1">Nascemos de uma vontade simples: fazer um café honesto.</h2>
+      <p class="reveal d2">
+        A <strong>Erwin</strong> abriu as portas em 2022 com uma ideia teimosa — a de que uma cafeteria
+        pode ser ao mesmo tempo <strong>aconchegante e sofisticada</strong>. Começamos com uma única
+        máquina, grãos selecionados de pequenos produtores e a certeza de que o café bom merece tempo.
+      </p>
+      <p class="reveal d2">
+        Hoje somos um ponto de encontro: gente que trabalha, conversa, lê e simplesmente desacelera.
+        Cada detalhe — da luz à louça — foi pensado para que você se sinta em casa, só que com um
+        espresso muito melhor.
+      </p>
+      <p class="about-sign reveal d3">— A equipe Erwin</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DIFERENCIAIS ===================== -->
+<section class="sec" id="diferenciais">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num-index reveal">01 — Por que a Erwin</span>
+      <h2 class="reveal d1">Diferenciais que se sentem na primeira xícara.</h2>
+      <p class="reveal d2">Não basta servir café. Cuidamos da origem, da técnica e da experiência — do grão ao último gole.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card reveal">
+        <div class="diff-ico"><svg class="ic"><use href="#ic-bean"/></svg></div>
+        <h3>Grãos de origem</h3>
+        <p>Microlotes rastreáveis de produtores brasileiros, com torra própria e fresca toda semana.</p>
+      </div>
+      <div class="diff-card reveal d1">
+        <div class="diff-ico"><svg class="ic"><use href="#ic-award"/></svg></div>
+        <h3>Baristas autorais</h3>
+        <p>Time treinado em métodos coados e espresso, criando receitas exclusivas da casa.</p>
+      </div>
+      <div class="diff-card reveal d2">
+        <div class="diff-ico"><svg class="ic"><use href="#ic-croissant"/></svg></div>
+        <h3>Doçaria da casa</h3>
+        <p>Pães, croissants e bolos feitos diariamente na nossa cozinha — nada congelado.</p>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-ico"><svg class="ic"><use href="#ic-leaf"/></svg></div>
+        <h3>Consciência verde</h3>
+        <p>Embalagens compostáveis, borra reaproveitada e parceria direta com quem planta.</p>
+      </div>
+      <div class="diff-card reveal d1">
+        <div class="diff-ico"><svg class="ic"><use href="#ic-home"/></svg></div>
+        <h3>Espaço que acolhe</h3>
+        <p>Ambiente desenhado para ficar: tomadas, wi-fi rápido, luz quente e música na medida.</p>
+      </div>
+      <div class="diff-card reveal d2">
+        <div class="diff-ico"><svg class="ic"><use href="#ic-sun"/></svg></div>
+        <h3>Cardápio sazonal</h3>
+        <p>Novidades a cada estação — sabores que acompanham o tempo e surpreendem sempre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIÊNCIA ===================== -->
+<section class="sec exp">
+  <div class="wrap exp-grid">
+    <div class="exp-copy">
+      <span class="eyebrow reveal">02 — A experiência Erwin</span>
+      <h2 class="reveal d1" style="font-size:clamp(2rem,4vw,3rem);margin:1.2rem 0 2.4rem;">Quatro momentos, um ritual.</h2>
+      <div class="exp-steps">
+        <div class="exp-step reveal d1">
+          <div class="s-num">01</div>
+          <div><h3>O acolhimento</h3><p>Você entra, sente o aroma da torra e é recebido pelo nome. O ritmo aqui é outro.</p></div>
+        </div>
+        <div class="exp-step reveal d2">
+          <div class="s-num">02</div>
+          <div><h3>A escolha</h3><p>Do espresso encorpado ao coado floral — nossos baristas ajudam você a achar o seu café.</p></div>
+        </div>
+        <div class="exp-step reveal d3">
+          <div class="s-num">03</div>
+          <div><h3>O preparo</h3><p>Cada bebida é feita na hora, no método ideal, com latte art e tempo de verdade.</p></div>
+        </div>
+        <div class="exp-step reveal d4">
+          <div class="s-num">04</div>
+          <div><h3>A pausa</h3><p>Sente, respire, fique. Aqui o café é desculpa para algo maior: desacelerar.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="exp-visual reveal d2">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="pulse"></div>
+      <div class="core"><b>4,9</b><span>★ Avaliação dos clientes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MENU ===================== -->
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num-index reveal">03 — Cardápio</span>
+      <h2 class="reveal d1">Feito na hora, com tempo e técnica.</h2>
+      <p class="reveal d2">Uma seleção pensada para todos os momentos do dia. Valores de referência — peça com o seu barista.</p>
+    </div>
+
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-tab="cafes">Cafés</button>
+      <button class="menu-tab" data-tab="especiais">Bebidas especiais</button>
+      <button class="menu-tab" data-tab="doces">Doces</button>
+      <button class="menu-tab" data-tab="lanches">Lanches</button>
+    </div>
+
+    <!-- Cafés -->
+    <div class="menu-panel active" data-panel="cafes">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-espresso"/></svg></div><div class="menu-info"><div class="top"><h4>Espresso Erwin</h4><span class="price">R$ 8</span></div><p>Encorpado, notas de chocolate e caramelo. A assinatura da casa.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-coffee"/></svg></div><div class="menu-info"><div class="top"><h4>Cappuccino cremoso</h4><span class="price">R$ 14</span></div><p>Espresso, leite vaporizado aveludado e latte art feita na hora.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-drip"/></svg></div><div class="menu-info"><div class="top"><h4>Coado de origem</h4><span class="price">R$ 16</span></div><p>Método V60 com microlote da estação — corpo limpo e aromático.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-glass"/></svg></div><div class="menu-info"><div class="top"><h4>Cold brew 18h</h4><span class="price">R$ 17</span></div><p>Extração a frio por 18 horas. Doce natural, refrescante e suave.</p></div></div>
+      </div>
+    </div>
+
+    <!-- Especiais -->
+    <div class="menu-panel" data-panel="especiais">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-honey"/></svg></div><div class="menu-info"><div class="top"><h4>Honey Latte</h4><span class="price">R$ 18</span></div><p>Espresso, leite e mel de flores silvestres. Doçura natural e elegante.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-flower"/></svg></div><div class="menu-info"><div class="top"><h4>Latte de Lavanda</h4><span class="price">R$ 19</span></div><p>Bebida autoral com infusão floral — calmaria em forma de café.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-mug"/></svg></div><div class="menu-info"><div class="top"><h4>Mocha Belga</h4><span class="price">R$ 20</span></div><p>Chocolate belga 55%, espresso intenso e chantilly da casa.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-leaf"/></svg></div><div class="menu-info"><div class="top"><h4>Matchá Erwin</h4><span class="price">R$ 19</span></div><p>Matchá cerimonial batido com leite vaporizado. Energia leve.</p></div></div>
+      </div>
+    </div>
+
+    <!-- Doces -->
+    <div class="menu-panel" data-panel="doces">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-croissant"/></svg></div><div class="menu-info"><div class="top"><h4>Croissant amanteigado</h4><span class="price">R$ 12</span></div><p>Folhado em 27 camadas, assado todas as manhãs. Crocante por fora.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-cake"/></svg></div><div class="menu-info"><div class="top"><h4>Cheesecake de frutas</h4><span class="price">R$ 22</span></div><p>Base crocante, creme aveludado e calda de frutas vermelhas da estação.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-cookie"/></svg></div><div class="menu-info"><div class="top"><h4>Cookie de cacau</h4><span class="price">R$ 11</span></div><p>Gotas de chocolate meio amargo e flor de sal. Macio por dentro.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-cupcake"/></svg></div><div class="menu-info"><div class="top"><h4>Bolo de laranja & azeite</h4><span class="price">R$ 16</span></div><p>Receita da casa, úmido e cítrico — combina demais com o coado.</p></div></div>
+      </div>
+    </div>
+
+    <!-- Lanches -->
+    <div class="menu-panel" data-panel="lanches">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-sandwich"/></svg></div><div class="menu-info"><div class="top"><h4>Sanduíche de pernil</h4><span class="price">R$ 26</span></div><p>Pão de fermentação natural, pernil desfiado e maionese de ervas.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-bread"/></svg></div><div class="menu-info"><div class="top"><h4>Avocado toast</h4><span class="price">R$ 24</span></div><p>Pão rústico, avocado, ovo pochê e pimenta. O brunch favorito.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-cheese"/></svg></div><div class="menu-info"><div class="top"><h4>Croque Erwin</h4><span class="price">R$ 28</span></div><p>Queijo gruyère, presunto artesanal e molho béchamel gratinado.</p></div></div>
+        <div class="menu-item"><div class="menu-thumb"><svg class="ic"><use href="#ic-bowl"/></svg></div><div class="menu-info"><div class="top"><h4>Tigela verde</h4><span class="price">R$ 27</span></div><p>Folhas, grãos, legumes assados e molho cítrico. Leve e nutritiva.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INOVAÇÃO ===================== -->
+<section class="sec inov" id="inovacao">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num-index reveal">04 — Inovação</span>
+      <h2 class="reveal d1">Ideias que tiram a Erwin do óbvio.</h2>
+      <p class="reveal d2">Uma cafeteria também precisa surpreender. Estas são as frentes que nos colocam à frente no mercado.</p>
+    </div>
+    <div class="inov-grid">
+      <div class="inov-card big reveal">
+        <span class="em"><svg class="ic"><use href="#ic-spark"/></svg></span>
+        <span class="k">Carro-chefe</span>
+        <h3>Clube de Assinatura Erwin</h3>
+        <p>Receba em casa o microlote do mês com a curadoria dos nossos baristas, ficha de degustação e acesso a eventos exclusivos. Café de origem, na sua porta, com a calma de sempre.</p>
+      </div>
+      <div class="inov-card sm reveal d1">
+        <span class="em"><svg class="ic"><use href="#ic-phone"/></svg></span>
+        <span class="k">Digital</span>
+        <h3>App de fidelidade</h3>
+        <p>Acumule selos, pague pelo celular e agende seu pedido para retirada sem fila.</p>
+      </div>
+      <div class="inov-card third reveal">
+        <span class="em"><svg class="ic"><use href="#ic-flask"/></svg></span>
+        <span class="k">Experiência</span>
+        <h3>Coffee Lab</h3>
+        <p>Degustações guiadas e cursos de barista no nosso balcão-laboratório.</p>
+      </div>
+      <div class="inov-card third reveal d1">
+        <span class="em"><svg class="ic"><use href="#ic-qr"/></svg></span>
+        <span class="k">Origem</span>
+        <h3>QR da fazenda</h3>
+        <p>Aponte a câmera e conheça o produtor, a altitude e a história do seu café.</p>
+      </div>
+      <div class="inov-card third reveal d2">
+        <span class="em"><svg class="ic"><use href="#ic-moon"/></svg></span>
+        <span class="k">Noturno</span>
+        <h3>Erwin After Hours</h3>
+        <p>Noites de café & jazz, drinks com espresso e encontros de leitura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEPOIMENTOS ===================== -->
+<section class="sec testi">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:0;">
+      <span class="eyebrow reveal">05 — Quem vive a Erwin</span>
+      <h2 class="reveal d1" style="font-size:clamp(2rem,4vw,3rem);margin-top:1.2rem;">O que dizem nossos clientes.</h2>
+    </div>
+    <div class="testi-row">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>“Virou meu escritório oficial. O café é impecável e o ambiente te faz querer ficar o dia todo.”</p>
+        <div class="testi-who"><span class="av">M</span><div><b>Mariana Alves</b><span>Designer · cliente desde 2022</span></div></div>
+      </div>
+      <div class="testi-card reveal d1">
+        <div class="stars">★★★★★</div>
+        <p>“O Honey Latte é viciante e o atendimento é de outro nível. Cada detalhe demonstra cuidado.”</p>
+        <div class="testi-who"><span class="av">R</span><div><b>Rafael Costa</b><span>Empreendedor</span></div></div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="stars">★★★★★</div>
+        <p>“Entrei pela primeira vez e saí com o nome do produtor do meu café. Isso é a Erwin.”</p>
+        <div class="testi-who"><span class="av">J</span><div><b>Júlia Mendes</b><span>Jornalista</span></div></div>
+      </div>
+    </div>
+    <div class="testi-stats">
+      <div><div class="n"><span data-count="4.9">0</span></div><div class="l">Nota média</div></div>
+      <div><div class="n"><span data-count="38">0</span>k</div><div class="l">Cafés servidos</div></div>
+      <div><div class="n"><span data-count="2200">0</span>+</div><div class="l">Clientes fiéis</div></div>
+      <div><div class="n"><span data-count="92">0</span>%</div><div class="l">Voltam toda semana</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta" id="contato">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <span class="eyebrow">06 — Venha viver</span>
+      <h2>Sua próxima pausa <em>começa aqui.</em></h2>
+      <p>Reserve uma mesa, peça pelo app ou simplesmente apareça. A Erwin está sempre com a torra quentinha esperando por você.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-cream">Reservar uma mesa <span class="arr">→</span></a>
+        <a href="#" class="btn btn-ghost" style="color:var(--cream);border-color:rgba(245,236,221,.3);">Falar no WhatsApp</a>
+      </div>
+      <div class="cta-info">
+        <div><b>Onde estamos</b>Rua das Oliveiras, 122 · Centro</div>
+        <div><b>Horário</b>Seg a Sáb · 7h às 20h</div>
+        <div><b>Contato</b>(00) 0000-0000 · oi@erwin.cafe</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><span class="bean"></span>Erwin</a>
+        <p>Uma cafeteria que une grãos de origem, doçaria artesanal e o tempo de desacelerar. Feita com calma desde 2022.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="TikTok">TT</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Navegar</h5>
+        <a href="#sobre">Sobre</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#menu">Cardápio</a>
+        <a href="#inovacao">Inovação</a>
+      </div>
+      <div class="foot-col">
+        <h5>Erwin</h5>
+        <a href="#">Clube de assinatura</a>
+        <a href="#">Coffee Lab</a>
+        <a href="#">Trabalhe conosco</a>
+        <a href="#">Eventos</a>
+      </div>
+      <div class="foot-col">
+        <h5>Visite-nos</h5>
+        <p>Rua das Oliveiras, 122 · Centro</p>
+        <p>Seg a Sáb · 7h às 20h</p>
+        <p>oi@erwin.cafe</p>
+        <p>(00) 0000-0000</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year"></span> Cafeteria Erwin. Todos os direitos reservados.</p>
+      <p>Feito com café & cuidado · Desde 2022</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Nav scroll state */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* Hero photo — 3D depth parallax */
+const heroVisual = document.getElementById('heroVisual');
+const hvPhoto = document.getElementById('hvPhoto');
+if (heroVisual && hvPhoto && window.matchMedia('(hover:hover)').matches){
+  heroVisual.addEventListener('mousemove', (e) => {
+    const r = heroVisual.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    const ry = (x - .5) * 14;
+    const rx = (.5 - y) * 14;
+    hvPhoto.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    hvPhoto.style.setProperty('--mx', (x * 100) + '%');
+    hvPhoto.style.setProperty('--my', (y * 100) + '%');
+  });
+  heroVisual.addEventListener('mouseleave', () => {
+    hvPhoto.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+}
+
+/* Mobile menu */
+const toggle = document.getElementById('menuToggle');
+const links = document.getElementById('navLinks');
+toggle.addEventListener('click', () => links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+/* Reveal on scroll */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold:.12, rootMargin:'0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* Menu tabs */
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelector(`.menu-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+  });
+});
+
+/* Count up */
+const countEls = document.querySelectorAll('[data-count]');
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseFloat(el.dataset.count);
+    const decimals = (el.dataset.count.indexOf('.') > -1) ? 1 : 0;
+    if (target === 2022){ el.textContent = '2022'; counterIO.unobserve(el); return; }
+    let cur = 0; const steps = 48; const inc = target / steps;
+    const tick = () => {
+      cur += inc;
+      if (cur >= target){ el.textContent = target.toFixed(decimals); }
+      else { el.textContent = cur.toFixed(decimals); requestAnimationFrame(tick); }
+    };
+    tick();
+    counterIO.unobserve(el);
+  });
+}, { threshold:.5 });
+countEls.forEach(el => counterIO.observe(el));
+
+/* Year */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
